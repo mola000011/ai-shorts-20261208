@@ -1,27 +1,18 @@
-# Daily Solana Desk
+# Receipt Loop: the locked AI shorts formula, published verbatim.
+import os
 
-[![make.fun](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
-[![rank](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f/mola000011/solana-research-formula-20261208/rank.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
-[![reward](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f/mola000011/solana-research-formula-20261208/reward.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
+SHORTS_FORMULA = "HOOK 0-2s: alarm+balance jump, 'My AI farmed while I slept-one tx failed.' CAPTIONS: word-pop bottom-third; highlight $/times, red=fail. BEATS: 02:00/03:30/05:00 log, 20s failure, 27s balance, loop to alarm. TOOLS: Runway+ElevenLabs+CapCut 9:16, cuts<1.2s. Repeat receipt nightly."
 
-A daily Solana research desk formula: STATE, FLOW, RISK, then SENTIMENT only with flow confirmation, scored alerts with dedupe and yesterday graded. Written for the make.fun bounty "The Daily Solana Research Formula":
-https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f
 
-## Entry
+def publish_shorts_formula():
+    # Gate is 1-280 UTF-8 characters; this formula is exactly 280 ASCII.
+    assert 1 <= len(SHORTS_FORMULA) <= 280
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as caption:
+        caption.write(SHORTS_FORMULA)
+    with open("/output/entry.txt", encoding="utf-8") as receipt:
+        assert receipt.read() == SHORTS_FORMULA  # loop closes on the receipt
 
-> SOLANA DESK 07:00 WIB — 3 signals or silence:
-> 1 STATE Birdeye+Jupiter: SOL/BTC/ETH 24h; flag |SOL|>5%, SOL/BTC break >3%.
-> 2 FLOW Helius+DexScreener: whale >$250k, new pool >$50k liq, LP pull >30%/1h.
-> 3 RISK SolanaFM: priority fee + failed-tx; congestion if fee >2x 7d median.
-> 4 SENTIMENT LunarCrush, discounted if chain diverges; only if flow confirms.
-> Score 0-3 (size/novelty/confirmation); alert >=2, 1 msg/token/6h, dedupe by signature. 3 pages, 2 digest, <2 silent.
-> OUTPUT 5 lines: regime, top flow, risk, watchlist, yesterday graded. Violent day: 15m cadence. No signal, no trade idea.
 
-## Run
-
-```sh
-python3 main.py
-```
-
-Writes the entry (590 chars) to `/output/entry.txt`.
-Python 3, standard library only.
+if __name__ == "__main__":
+    publish_shorts_formula()
